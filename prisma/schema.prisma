@@ -1,0 +1,627 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PlanTier {
+  FREE
+  BASIC
+  PREMIUM
+  PASS
+}
+
+enum MemberRole {
+  OWNER
+  COLLABORATOR
+  TOASTMASTER
+  VIEWER
+}
+
+enum RsvpStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  PARTIAL
+}
+
+enum InviteGroup {
+  CEREMONY_ONLY
+  CEREMONY_AND_DINNER
+  EVENING_ONLY
+  FULL_WEEKEND
+}
+
+enum AgeGroup {
+  ADULT
+  TEEN
+  CHILD
+  INFANT
+}
+
+enum RelationKind {
+  COUPLE
+  FAMILY
+  CLOSE_FRIENDS
+  MUST_SIT_TOGETHER
+  PREFER_TOGETHER
+  PREFER_APART
+  MUST_SEPARATE
+}
+
+enum TableShape {
+  ROUND
+  LONG
+  U_SHAPE
+  SQUARE
+}
+
+enum ItemStatus {
+  IDEA
+  QUOTED
+  BOOKED
+  PAID
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PLANNED
+  DUE_SOON
+  PAID
+  OVERDUE
+  REFUNDED
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+  BLOCKED
+}
+
+enum Priority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum EventAudience {
+  COUPLE_ONLY
+  WEDDING_PARTY
+  VENDORS
+  GUESTS
+  ALL
+}
+
+enum VendorCategory {
+  VENUE
+  CATERING
+  PHOTOGRAPHY
+  VIDEOGRAPHY
+  FLORIST
+  MUSIC_DJ
+  MUSIC_BAND
+  HAIR_MAKEUP
+  ATTIRE
+  STATIONERY
+  RINGS
+  CAKE
+  TRANSPORT
+  OFFICIANT
+  PLANNER
+  OTHER
+}
+
+enum VendorStatus {
+  RESEARCHING
+  CONTACTED
+  QUOTED
+  BOOKED
+  DECLINED
+  COMPLETED
+}
+
+enum DocType {
+  INVITATION
+  SAVE_THE_DATE
+  CEREMONY_PROGRAM
+  MENU_CARD
+  WELCOME_LETTER
+  THANK_YOU_CARD
+  SEATING_CHART
+  TIMELINE_VENDORS
+  TIMELINE_COUPLE
+  SPEECH_DRAFT
+  WEBSITE_TEXT
+  OTHER
+}
+
+enum GeneratedBy {
+  AI
+  USER
+  AI_USER_EDITED
+}
+
+enum UploadPurpose {
+  GUEST_LIST_IMPORT
+  FLOOR_PLAN
+  INSPIRATION
+  VENDOR_CONTRACT
+  VENDOR_QUOTE
+  BRAND_ASSETS
+  OTHER
+}
+
+enum GenerationStatus {
+  SUCCESS
+  VALIDATION_FAILED
+  MODEL_ERROR
+  TIMEOUT
+  RATE_LIMITED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+  locale        String    @default("sv")
+  isStaff       Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  accounts                 Account[]
+  sessions                 Session[]
+  weddingMembers           WeddingMember[]   @relation("WeddingMemberUser")
+  invitedWeddingMembers    WeddingMember[]   @relation("WeddingMemberInvitedBy")
+  invitations              Invitation[]
+  uploads                  Upload[]
+  aiGenerations            AIGeneration[]
+  authoredDocumentVersions DocumentVersion[]
+
+  @@index([email])
+  @@index([deletedAt])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Wedding {
+  id                    String    @id @default(cuid())
+  coupleNames           String
+  weddingDate           DateTime?
+  venueName             String?
+  venueAddress          String?
+  guestCountEstimate    Int       @default(0)
+  budgetTotalCents      Int       @default(0)
+  currency              String    @default("SEK")
+  language              String    @default("sv")
+  styleTags             Json      @default("[]")
+  planTier              PlanTier  @default(FREE)
+  stripeCustomerId      String?
+  stripeSubscriptionId  String?
+  onboardingCompletedAt DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+  deletedAt             DateTime?
+
+  members          WeddingMember[]
+  invitations      Invitation[]
+  households       Household[]
+  tableAssignments TableAssignment[]
+  budgetCategories BudgetCategory[]
+  tasks            Task[]
+  timelineEvents   TimelineEvent[]
+  vendors          Vendor[]
+  documents        Document[]
+  uploads          Upload[]
+  aiGenerations    AIGeneration[]
+  website          WeddingWebsite?
+
+  @@index([deletedAt])
+}
+
+model WeddingMember {
+  id          String     @id @default(cuid())
+  userId      String
+  weddingId   String
+  role        MemberRole
+  permissions Json       @default("{}")
+  invitedById String?
+  acceptedAt  DateTime?
+  createdAt   DateTime   @default(now())
+
+  user                      User            @relation("WeddingMemberUser", fields: [userId], references: [id], onDelete: Cascade)
+  wedding                   Wedding         @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  invitedBy                 User?           @relation("WeddingMemberInvitedBy", fields: [invitedById], references: [id], onDelete: SetNull)
+  assignedTasks             Task[]
+  responsibleTimelineEvents TimelineEvent[]
+
+  @@unique([userId, weddingId])
+  @@index([userId])
+  @@index([weddingId])
+  @@index([invitedById])
+}
+
+model Invitation {
+  id           String     @id @default(cuid())
+  weddingId    String
+  email        String
+  proposedName String?
+  role         MemberRole
+  token        String     @unique
+  expiresAt    DateTime
+  invitedById  String
+  createdAt    DateTime   @default(now())
+
+  wedding   Wedding @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  invitedBy User    @relation(fields: [invitedById], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([weddingId])
+  @@index([invitedById])
+}
+
+model Household {
+  id              String      @id @default(cuid())
+  weddingId       String
+  displayName     String
+  address         String?
+  primaryEmail    String?
+  rsvpStatus      RsvpStatus  @default(PENDING)
+  rsvpDeadline    DateTime?
+  rsvpToken       String?     @unique
+  invitationGroup InviteGroup @default(CEREMONY_AND_DINNER)
+  notes           String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  deletedAt       DateTime?
+
+  wedding Wedding @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  guests  Guest[]
+
+  @@index([weddingId])
+  @@index([rsvpToken])
+  @@index([deletedAt])
+}
+
+model Guest {
+  id                 String     @id @default(cuid())
+  householdId        String
+  firstName          String
+  lastName           String?
+  ageGroup           AgeGroup   @default(ADULT)
+  rsvpStatus         RsvpStatus @default(PENDING)
+  mealChoice         String?
+  dietaryNotes       String?
+  accessibilityNotes String?
+  plusOneAllowed     Boolean    @default(false)
+  isPlusOne          Boolean    @default(false)
+  tags               Json       @default("[]")
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+  deletedAt          DateTime?
+
+  household    Household       @relation(fields: [householdId], references: [id], onDelete: Cascade)
+  seat         Seat?
+  relationsAsA GuestRelation[] @relation("GuestRelationA")
+  relationsAsB GuestRelation[] @relation("GuestRelationB")
+
+  @@index([householdId])
+  @@index([deletedAt])
+}
+
+model GuestRelation {
+  id        String       @id @default(cuid())
+  guestAId  String
+  guestBId  String
+  kind      RelationKind
+  weight    Int          @default(0)
+  createdAt DateTime     @default(now())
+
+  guestA Guest @relation("GuestRelationA", fields: [guestAId], references: [id], onDelete: Cascade)
+  guestB Guest @relation("GuestRelationB", fields: [guestBId], references: [id], onDelete: Cascade)
+
+  @@unique([guestAId, guestBId, kind])
+  @@index([guestAId])
+  @@index([guestBId])
+}
+
+model TableAssignment {
+  id        String     @id @default(cuid())
+  weddingId String
+  label     String
+  capacity  Int
+  shape     TableShape @default(ROUND)
+  positionX Float?
+  positionY Float?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  wedding Wedding @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  seats   Seat[]
+
+  @@index([weddingId])
+}
+
+model Seat {
+  id       String  @id @default(cuid())
+  tableId  String
+  guestId  String? @unique
+  position Int
+
+  table TableAssignment @relation(fields: [tableId], references: [id], onDelete: Cascade)
+  guest Guest?          @relation(fields: [guestId], references: [id], onDelete: SetNull)
+
+  @@unique([tableId, position])
+  @@index([tableId])
+}
+
+model BudgetCategory {
+  id           String   @id @default(cuid())
+  weddingId    String
+  name         String
+  plannedCents Int      @default(0)
+  rationale    String?
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  wedding Wedding      @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  items   BudgetItem[]
+
+  @@index([weddingId])
+}
+
+model BudgetItem {
+  id           String     @id @default(cuid())
+  categoryId   String
+  label        String
+  plannedCents Int        @default(0)
+  quotedCents  Int?
+  actualCents  Int?
+  vendorId     String?
+  status       ItemStatus @default(IDEA)
+  notes        String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  category BudgetCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  vendor   Vendor?        @relation(fields: [vendorId], references: [id], onDelete: SetNull)
+  payments Payment[]
+
+  @@index([categoryId])
+  @@index([vendorId])
+}
+
+model Payment {
+  id           String        @id @default(cuid())
+  budgetItemId String
+  amountCents  Int
+  dueDate      DateTime?
+  paidDate     DateTime?
+  status       PaymentStatus @default(PLANNED)
+  notes        String?
+  createdAt    DateTime      @default(now())
+
+  budgetItem BudgetItem @relation(fields: [budgetItemId], references: [id], onDelete: Cascade)
+
+  @@index([budgetItemId])
+}
+
+model Task {
+  id           String     @id @default(cuid())
+  weddingId    String
+  title        String
+  description  String?
+  category     String?
+  status       TaskStatus @default(TODO)
+  priority     Priority   @default(NORMAL)
+  dueDate      DateTime?
+  weeksBefore  Int?
+  assignedToId String?
+  completedAt  DateTime?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  deletedAt    DateTime?
+
+  wedding    Wedding        @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  assignedTo WeddingMember? @relation(fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  @@index([weddingId])
+  @@index([status])
+  @@index([deletedAt])
+  @@index([assignedToId])
+}
+
+model TimelineEvent {
+  id                  String        @id @default(cuid())
+  weddingId           String
+  label               String
+  description         String?
+  startsAt            DateTime
+  durationMin         Int           @default(30)
+  audience            EventAudience @default(ALL)
+  location            String?
+  responsibleMemberId String?
+  sortOrder           Int           @default(0)
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  wedding           Wedding        @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  responsibleMember WeddingMember? @relation(fields: [responsibleMemberId], references: [id], onDelete: SetNull)
+
+  @@index([weddingId])
+  @@index([startsAt])
+  @@index([responsibleMemberId])
+}
+
+model Vendor {
+  id           String         @id @default(cuid())
+  weddingId    String
+  name         String
+  category     VendorCategory
+  contactName  String?
+  contactEmail String?
+  contactPhone String?
+  website      String?
+  status       VendorStatus   @default(RESEARCHING)
+  rating       Int?
+  notes        String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  deletedAt    DateTime?
+
+  wedding     Wedding      @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  budgetItems BudgetItem[]
+
+  @@index([weddingId])
+  @@index([deletedAt])
+}
+
+model Document {
+  id        String    @id @default(cuid())
+  weddingId String
+  docType   DocType
+  title     String
+  style     Json      @default("{}")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  wedding  Wedding           @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  versions DocumentVersion[]
+
+  @@index([weddingId])
+  @@index([deletedAt])
+}
+
+model DocumentVersion {
+  id            String      @id @default(cuid())
+  documentId    String
+  versionNumber Int
+  content       Json
+  promptUsed    String?
+  pdfUrl        String?
+  docxUrl       String?
+  generatedBy   GeneratedBy @default(AI)
+  authorId      String?
+  createdAt     DateTime    @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  author   User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@unique([documentId, versionNumber])
+  @@index([documentId])
+  @@index([authorId])
+}
+
+model Upload {
+  id         String        @id @default(cuid())
+  weddingId  String
+  uploaderId String
+  filename   String
+  mimeType   String
+  sizeBytes  Int
+  storageKey String
+  purpose    UploadPurpose
+  metadata   Json          @default("{}")
+  createdAt  DateTime      @default(now())
+  deletedAt  DateTime?
+
+  wedding  Wedding @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  uploader User    @relation(fields: [uploaderId], references: [id], onDelete: Cascade)
+
+  @@index([weddingId])
+  @@index([deletedAt])
+  @@index([uploaderId])
+}
+
+model AIGeneration {
+  id          String           @id @default(cuid())
+  weddingId   String
+  userId      String
+  feature     String
+  status      GenerationStatus @default(SUCCESS)
+  input       Json
+  output      Json?
+  errorReason String?
+  model       String
+  tokensIn    Int              @default(0)
+  tokensOut   Int              @default(0)
+  costCents   Int              @default(0)
+  durationMs  Int              @default(0)
+  createdAt   DateTime         @default(now())
+
+  wedding Wedding @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([weddingId, createdAt])
+  @@index([feature, createdAt])
+  @@index([status])
+  @@index([userId])
+}
+
+model WeddingWebsite {
+  id                String   @id @default(cuid())
+  weddingId         String   @unique
+  slug              String   @unique
+  theme             String   @default("classic")
+  customDomain      String?
+  published         Boolean  @default(false)
+  passwordProtected Boolean  @default(false)
+  passwordHash      String?
+  heroImage         String?
+  config            Json     @default("{}")
+  sections          Json     @default("[]")
+  views             Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  wedding Wedding @relation(fields: [weddingId], references: [id], onDelete: Cascade)
+
+  @@index([slug])
+}
