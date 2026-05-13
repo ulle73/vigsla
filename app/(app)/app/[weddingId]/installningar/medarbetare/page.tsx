@@ -1,5 +1,8 @@
 import { MemberRole } from "@prisma/client";
 
+import { EmptyState } from "@/components/empty-state";
+import { SubmitButton } from "@/components/submit-button";
+import { WeddingNav } from "@/components/wedding-nav";
 import { requireWeddingAccess } from "@/lib/auth/wedding";
 import { db } from "@/lib/db";
 
@@ -43,7 +46,8 @@ export default async function MembersPage({ params }: MembersPageProps) {
   ]);
 
   return (
-    <section className="grid gap-10">
+    <section className="grid gap-8">
+      <WeddingNav weddingId={weddingId} />
       <div>
         <p className="text-sm font-medium text-[var(--primary)]">
           Inställningar
@@ -57,19 +61,26 @@ export default async function MembersPage({ params }: MembersPageProps) {
       <div className="grid gap-4">
         <h2 className="text-xl font-semibold">Medlemmar</h2>
         <div className="grid gap-3">
-          {members.map((member) => (
-            <div
-              className="rounded-md border border-[var(--border)] bg-white p-4"
-              key={member.id}
-            >
-              <p className="font-medium">
-                {member.user.name ?? member.user.email}
-              </p>
-              <p className="text-sm text-[var(--muted-foreground)]">
-                {member.role}
-              </p>
-            </div>
-          ))}
+          {members.length === 0 ? (
+            <EmptyState
+              description="När en inbjudan accepterats visas personen här med sin roll och åtkomstnivå."
+              title="Inga accepterade medlemmar än"
+            />
+          ) : (
+            members.map((member) => (
+              <div
+                className="rounded-md border border-[var(--border)] bg-white p-4"
+                key={member.id}
+              >
+                <p className="font-medium">
+                  {member.user.name ?? member.user.email}
+                </p>
+                <p className="text-sm text-[var(--muted-foreground)]">
+                  {member.role}
+                </p>
+              </div>
+            ))
+          )}
         </div>
       </div>
 
@@ -82,7 +93,7 @@ export default async function MembersPage({ params }: MembersPageProps) {
         <label className="grid gap-2 text-sm font-medium" htmlFor="email">
           E-post
           <input
-            className="min-h-11 rounded-md border border-[var(--border)] px-3"
+            className="field"
             id="email"
             name="email"
             required
@@ -94,30 +105,19 @@ export default async function MembersPage({ params }: MembersPageProps) {
           htmlFor="proposedName"
         >
           Namn
-          <input
-            className="min-h-11 rounded-md border border-[var(--border)] px-3"
-            id="proposedName"
-            name="proposedName"
-          />
+          <input className="field" id="proposedName" name="proposedName" />
         </label>
         <label className="grid gap-2 text-sm font-medium" htmlFor="role">
           Roll
-          <select
-            className="min-h-11 rounded-md border border-[var(--border)] px-3"
-            id="role"
-            name="role"
-          >
+          <select className="field" id="role" name="role">
             <option value={MemberRole.COLLABORATOR}>Collaborator</option>
             <option value={MemberRole.TOASTMASTER}>Toastmaster</option>
             <option value={MemberRole.VIEWER}>Viewer</option>
           </select>
         </label>
-        <button
-          className="min-h-11 rounded-md bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)]"
-          type="submit"
-        >
+        <SubmitButton pendingLabel="Skickar inbjudan...">
           Skicka inbjudan
-        </button>
+        </SubmitButton>
       </form>
 
       {invitations.length ? (
@@ -141,12 +141,9 @@ export default async function MembersPage({ params }: MembersPageProps) {
                   type="hidden"
                   value={invitation.id}
                 />
-                <button
-                  className="min-h-11 rounded-md border border-[var(--border)] px-4 text-sm font-medium"
-                  type="submit"
-                >
+                <SubmitButton pendingLabel="Återkallar..." variant="secondary">
                   Återkalla
-                </button>
+                </SubmitButton>
               </form>
             </div>
           ))}

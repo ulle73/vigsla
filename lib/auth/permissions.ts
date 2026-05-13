@@ -20,12 +20,7 @@ export type WeddingResource =
   | "uploads"
   | "settings";
 
-export type WeddingAction =
-  | "read"
-  | "create"
-  | "update"
-  | "delete"
-  | "manage";
+export type WeddingAction = "read" | "create" | "update" | "delete" | "manage";
 
 export type WeddingPermissionOverrides = Partial<
   Record<WeddingResource, WeddingPermissionLevel>

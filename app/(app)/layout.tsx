@@ -2,8 +2,8 @@ import Link from "next/link";
 import { signOut } from "@/auth";
 
 const navItems = [
-  { href: "/app", label: "Översikt" },
-  { href: "/onboarding", label: "Onboarding" },
+  { href: "/app", label: "Projekt" },
+  { href: "/onboarding", label: "Nytt bröllop" },
 ];
 
 export default function AppLayout({
@@ -19,10 +19,10 @@ export default function AppLayout({
 
   return (
     <div className="min-h-screen bg-[var(--background)]">
-      <header className="border-b border-[var(--border)] bg-white/80">
+      <header className="border-b border-[var(--border)] bg-white/95">
         <nav className="mx-auto flex min-h-16 max-w-6xl items-center justify-between px-6">
           <Link className="font-semibold" href="/app">
-            Bröllopsplattform
+            Vigsla
           </Link>
           <div className="flex gap-4 text-sm">
             {navItems.map((item) => (

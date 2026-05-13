@@ -6,7 +6,10 @@ type AcceptInvitationInput = {
   userId: string;
 };
 
-export async function acceptInvitation({ token, userId }: AcceptInvitationInput) {
+export async function acceptInvitation({
+  token,
+  userId,
+}: AcceptInvitationInput) {
   const invitation = await db.invitation.findUnique({
     where: {
       token,

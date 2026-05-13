@@ -12,16 +12,16 @@ Centrala produktvärdet är **stateful projektminne**. Plattformen kommer ihåg 
 
 Fyra ytor i samma kodbas:
 
-| Yta | URL-pattern | Auth |
-|---|---|---|
-| Publik hemsida (SEO, gratisverktyg) | `/`, `/verktyg/*`, `/guider/*`, `/mallar/*` | Ingen |
-| Parets workspace | `/app/[weddingId]/*` | Krävs + WeddingMember-kontroll |
-| Intern admin | `/admin/*` | Krävs + User.isStaff |
-| Publika bröllopshemsidor (fas 2) | `/v/[slug]`, `/v/[slug]/osa` | Token-baserad för OSA |
+| Yta                                 | URL-pattern                                 | Auth                           |
+| ----------------------------------- | ------------------------------------------- | ------------------------------ |
+| Publik hemsida (SEO, gratisverktyg) | `/`, `/verktyg/*`, `/guider/*`, `/mallar/*` | Ingen                          |
+| Parets workspace                    | `/app/[weddingId]/*`                        | Krävs + WeddingMember-kontroll |
+| Intern admin                        | `/admin/*`                                  | Krävs + User.isStaff           |
+| Publika bröllopshemsidor (fas 2)    | `/v/[slug]`, `/v/[slug]/osa`                | Token-baserad för OSA          |
 
 Datamodellens enhet är `Wedding`, inte `User`. Användare kopplas till bröllop via `WeddingMember` med en roll (OWNER, COLLABORATOR, TOASTMASTER, VIEWER). Behörighet kontrolleras på datalagernivå via `requireWeddingAccess()`.
 
-AI används som *funktion* i en stateful databas, inte som en chatbot. Varje AI-anrop är en feature-specifik orchestrator med eget Zod-schema, egen prompt, egen validering. Output sparas som förslag som paret kan acceptera, redigera eller regenerera.
+AI används som _funktion_ i en stateful databas, inte som en chatbot. Varje AI-anrop är en feature-specifik orchestrator med eget Zod-schema, egen prompt, egen validering. Output sparas som förslag som paret kan acceptera, redigera eller regenerera.
 
 ## Grundläggande setup
 
@@ -55,20 +55,21 @@ npm run dev
 
 ## Viktiga filer i repot
 
-| Fil | Syfte |
-|---|---|
-| `GOALS.md` | Projektets nordstjärna. Läs först. |
-| `PRD.md` | Komplett produktkrav, faser, acceptanskriterier |
-| `STACK.md` | Tekniska val och deras motivering |
-| `DATA_MODEL.md` | Databasens entiteter och relationer |
-| `IMPLEMENTATION_PLAN.md` | Steg-för-steg byggplan |
-| `TASKS.md` | Konkret task-lista per fas (uppdateras löpande) |
-| `AI_RULES.md` | Regler för AI-agenter som arbetar i repot |
-| `prisma/schema.prisma` | Databasschema |
+| Fil                      | Syfte                                           |
+| ------------------------ | ----------------------------------------------- |
+| `GOALS.md`               | Projektets nordstjärna. Läs först.              |
+| `PRD.md`                 | Komplett produktkrav, faser, acceptanskriterier |
+| `STACK.md`               | Tekniska val och deras motivering               |
+| `DATA_MODEL.md`          | Databasens entiteter och relationer             |
+| `IMPLEMENTATION_PLAN.md` | Steg-för-steg byggplan                          |
+| `TASKS.md`               | Konkret task-lista per fas (uppdateras löpande) |
+| `AI_RULES.md`            | Regler för AI-agenter som arbetar i repot       |
+| `prisma/schema.prisma`   | Databasschema                                   |
 
 ## Hur en utvecklare eller AI-agent ska börja
 
 **Steg 1: Läs.** I följande ordning, utan att hoppa över:
+
 1. `GOALS.md` (5 min) — förstå varför vi bygger detta
 2. `PRD.md` (20 min) — förstå vad MVP är och inte är
 3. `STACK.md` (10 min) — förstå tekniska val

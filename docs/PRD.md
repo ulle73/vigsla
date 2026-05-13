@@ -19,6 +19,7 @@ Tre konkreta problem MVP löser:
 ## 3. Målgrupp
 
 **Primär målgrupp för MVP:**
+
 - Svenska par, 25–40 år
 - Planerar själva (ingen fullservice-koordinator)
 - 50–150 gäster
@@ -27,10 +28,12 @@ Tre konkreta problem MVP löser:
 - Bröllop inom 4–18 månader
 
 **Sekundär målgrupp (fas 2+):**
+
 - Toastmasters och planners (som inbjudna collaborators initialt, B2B-kunder senare)
 - Venues och bröllopskoordinatorer (B2B)
 
 **Uttryckligen inte målgrupp i MVP:**
+
 - Par som vill ha minimalt eget engagemang och anlitar fullservice
 - Internationella par
 - Företagsevent som inte är bröllop
@@ -38,6 +41,7 @@ Tre konkreta problem MVP löser:
 ## 4. Huvudmål
 
 Inom 6 månader efter lansering:
+
 - 100+ par skapar projekt
 - 30%+ slutför onboarding
 - 15%+ konverterar till betalande
@@ -49,6 +53,7 @@ Inom 6 månader efter lansering:
 ### Funktioner som ingår i MVP
 
 **Identitet och projekt:**
+
 - E-postbaserad inloggning med magic links
 - Skapa bröllopsprojekt via 5-stegs onboarding
 - Bjuda in medarbetare (partner, toastmaster, planner) med roll
@@ -56,6 +61,7 @@ Inom 6 månader efter lansering:
 - Lämna ett projekt
 
 **Budget:**
+
 - AI-genererad budgetfördelning baserat på onboarding-data
 - Manuell redigering av kategorier och poster
 - Per-post status: idea, quoted, booked, paid
@@ -64,6 +70,7 @@ Inom 6 månader efter lansering:
 - Regenerera enskild kategori med justering
 
 **Gäster:**
+
 - Manuell tillägg av household → guests
 - CSV/XLSX-import av gäster
 - Per-guest fält: namn, åldersgrupp, OSA-status, allergier, anteckningar
@@ -72,6 +79,7 @@ Inom 6 månader efter lansering:
 - Filter och sökning
 
 **Bordsplacering:**
+
 - Skapa bord med kapacitet och form
 - AI-förslag på initial bordsplacering baserat på relationer (algoritmiskt, inte LLM)
 - Manuell drag-and-drop justering
@@ -79,6 +87,7 @@ Inom 6 månader efter lansering:
 - Export som PDF
 
 **Checklista och körschema:**
+
 - AI-genererad checklista baserat på datum och format
 - Markera tasks som klara
 - Tilldela tasks till WeddingMember
@@ -87,6 +96,7 @@ Inom 6 månader efter lansering:
 - Manuell redigering av timeline events
 
 **Dokumentstudio (3 dokumenttyper i MVP):**
+
 - Inbjudan
 - Vigselprogram
 - Välkomstbrev
@@ -94,11 +104,13 @@ Inom 6 månader efter lansering:
 - Versionshistorik
 
 **Leverantörer:**
+
 - Manuell tillägg av leverantörer
 - Status, kontaktinfo, anteckningar
 - Koppla till budgetposter
 
 **Betalning:**
+
 - Free tier (begränsningar enligt PLAN_LIMITS)
 - Wedding Pass (engångsbetalning)
 - Premium Monthly
@@ -106,6 +118,7 @@ Inom 6 månader efter lansering:
 - Webhook-hantering av plan-uppgradering
 
 **Publika gratisverktyg:**
+
 - Budgetkalkylator (utan login)
 - Vigselprogram-generator (utan login)
 - Bordsplaceringsverktyg (lite-version, utan login)
@@ -210,6 +223,7 @@ Listan är lika viktig som inkluderingen.
 ## 7. UI/UX-krav
 
 **Generella principer:**
+
 - Svenska som primärspråk i hela UI:t, även backend-fält där paret ser dem
 - Mobile-responsive (paret jobbar ibland från mobilen, ofta från dator)
 - PWA-installerbar
@@ -218,33 +232,39 @@ Listan är lika viktig som inkluderingen.
 - Inga emojis i UI-strängar (behåll dem för dokumentinnehåll om paret vill)
 
 **Tonläge:**
+
 - Lugnt, professionellt, varmt utan att vara bubbligt
 - Inga utropstecken i systemmeddelanden
 - Aldrig prata om "ert drömbröllop" eller liknande klyschor
 - AI-rationales är faktiska och plainspoken, inte säljande
 
 **Komponentbibliotek:**
+
 - shadcn/ui som bas
 - Tailwind för styling
 - Lucide för ikoner
 - Konsekvent designsystem från första dagen, inte improviserat per sida
 
 **Behörighetsvisning:**
-- Funktioner som en roll inte har tillgång till ska *döljas*, inte deaktiveras
+
+- Funktioner som en roll inte har tillgång till ska _döljas_, inte deaktiveras
 - Om en medlem har begränsad åtkomst: visa info-ruta som förklarar att paret begränsat åtkomsten
 - Endast OWNER ser betalnings- och medlemsadministration
 
 **AI-feedback:**
+
 - All AI-generering visar loading-state med beskrivande text ("Tänker igenom er budget...")
 - Streamad output när möjligt
 - "Regenerera"-knapp ska vara prominent, inte gömd
 - "Regenerera med justering" som primär flow (textprompt under output)
 
 **Felmeddelanden:**
+
 - Aldrig stack traces eller tekniska felkoder synliga för paret
 - Föreslå alltid en åtgärd ("Försök igen", "Kontakta support")
 
 **Saknad data:**
+
 - Tomma listor visar tydliga empty states med call-to-action
 - Inte "Inga gäster" utan "Lägg till er första gäst eller importera lista"
 
@@ -278,11 +298,13 @@ Se `DATA_MODEL.md` för fullständig specifikation. Sammanfattning av huvudentit
 API:et byggs som Next.js App Router route handlers under `/app/api/`. Alla endpoints som rör bröllopsdata kallar `requireWeddingAccess()` som första rad.
 
 **Auth (hanteras av Auth.js):**
+
 - `POST /api/auth/signin/email` — skicka magic link
 - `GET /api/auth/callback/email` — verifiera magic link
 - `POST /api/auth/signout`
 
 **Wedding management:**
+
 - `POST /api/weddings` — skapa nytt bröllop (efter onboarding steg 1)
 - `GET /api/weddings/[id]` — hämta bröllopsmetadata
 - `PATCH /api/weddings/[id]` — uppdatera bröllopsdata
@@ -290,6 +312,7 @@ API:et byggs som Next.js App Router route handlers under `/app/api/`. Alla endpo
 - `PATCH /api/weddings/[id]/onboarding-step` — uppdatera onboarding-data
 
 **Medlemmar:**
+
 - `GET /api/weddings/[id]/members` — lista medlemmar
 - `POST /api/weddings/[id]/invitations` — skapa inbjudan
 - `DELETE /api/weddings/[id]/invitations/[invId]` — återkalla inbjudan
@@ -298,6 +321,7 @@ API:et byggs som Next.js App Router route handlers under `/app/api/`. Alla endpo
 - `DELETE /api/weddings/[id]/members/[memberId]` — ta bort medlem
 
 **Gäster:**
+
 - `GET /api/weddings/[id]/households` — lista hushåll med gäster
 - `POST /api/weddings/[id]/households` — skapa hushåll
 - `PATCH /api/weddings/[id]/households/[hhId]` — uppdatera
@@ -309,6 +333,7 @@ API:et byggs som Next.js App Router route handlers under `/app/api/`. Alla endpo
 - `DELETE /api/weddings/[id]/guest-relations/[relId]`
 
 **Budget:**
+
 - `GET /api/weddings/[id]/budget` — komplett budget
 - `POST /api/weddings/[id]/budget/generate` — AI-generering
 - `PATCH /api/weddings/[id]/budget/categories/[catId]` — uppdatera kategori
@@ -318,6 +343,7 @@ API:et byggs som Next.js App Router route handlers under `/app/api/`. Alla endpo
 - `DELETE /api/weddings/[id]/budget/items/[itemId]`
 
 **Tasks och timeline:**
+
 - `GET /api/weddings/[id]/tasks`
 - `POST /api/weddings/[id]/tasks/generate` — AI-generering av checklista
 - `POST /api/weddings/[id]/tasks` — skapa
@@ -328,6 +354,7 @@ API:et byggs som Next.js App Router route handlers under `/app/api/`. Alla endpo
 - `PATCH /api/weddings/[id]/timeline/events/[eventId]`
 
 **Bord och seating:**
+
 - `GET /api/weddings/[id]/tables`
 - `POST /api/weddings/[id]/tables` — skapa bord
 - `PATCH /api/weddings/[id]/tables/[tableId]`
@@ -335,6 +362,7 @@ API:et byggs som Next.js App Router route handlers under `/app/api/`. Alla endpo
 - `POST /api/weddings/[id]/seating/assign` — sätt gäst på plats
 
 **Dokument:**
+
 - `GET /api/weddings/[id]/documents`
 - `POST /api/weddings/[id]/documents` — skapa nytt dokument
 - `POST /api/weddings/[id]/documents/[docId]/generate` — AI-generering av version
@@ -342,26 +370,31 @@ API:et byggs som Next.js App Router route handlers under `/app/api/`. Alla endpo
 - `PATCH /api/weddings/[id]/documents/[docId]/versions/[verId]` — redigera
 
 **Leverantörer:**
+
 - `GET /api/weddings/[id]/vendors`
 - `POST /api/weddings/[id]/vendors`
 - `PATCH /api/weddings/[id]/vendors/[vendorId]`
 - `DELETE /api/weddings/[id]/vendors/[vendorId]`
 
 **Uploads:**
+
 - `POST /api/weddings/[id]/uploads` — get signed upload URL
 - `POST /api/weddings/[id]/uploads/confirm` — confirm efter upload
 
 **Billing:**
+
 - `POST /api/billing/checkout` — skapa Stripe checkout-session
 - `POST /api/billing/portal` — Stripe customer portal-länk
 - `POST /api/billing/webhook` — Stripe webhook (ingen auth, signature-verifierad)
 
 **Publika gratisverktyg:**
+
 - `POST /api/public/budget-calculator` — beräkna utan att spara
 - `POST /api/public/ceremony-program-generator` — generera text utan login
 - `POST /api/public/lead-capture` — fånga email från gratisverktyg
 
 **Admin (kräver User.isStaff):**
+
 - `GET /api/admin/weddings` — lista alla bröllop
 - `GET /api/admin/users` — lista alla användare
 - `GET /api/admin/ai-generations` — logg över AI-anrop
@@ -370,6 +403,7 @@ API:et byggs som Next.js App Router route handlers under `/app/api/`. Alla endpo
 ## 10. Edge cases
 
 **Onboarding:**
+
 - Användare stänger fliken mitt i — Wedding-rad finns redan, ska kunna återuppta från senast sparade steg
 - Användare anger orealistiskt låg budget (under 10 000 kr) — visa varning men tillåt fortsätta
 - Användare anger orealistiskt högt gästantal (över 500) — visa varning, anpassa AI-promptar
@@ -377,38 +411,45 @@ API:et byggs som Next.js App Router route handlers under `/app/api/`. Alla endpo
 - Datum > 5 år bort — tillåt men varna
 
 **Medlemmar:**
+
 - En användare bjuds in till samma bröllop två gånger — andra invitation överskriver den första
 - En användare bjuds in men har redan ett konto med annan e-post — invitation matchas på exakt e-post-träff
 - OWNER försöker lämna projektet — blockera om hen är enda OWNER, kräv att hen utser ny OWNER först
 - OWNER försöker radera bröllopet — kräv text-input av couple_names som bekräftelse
 
 **Gäster:**
+
 - CSV med trasig formatering — visa parserade fel, låt användaren fixa och re-upload
 - CSV med 1000+ rader — chunka import, visa progress
 - Dubblettgäster vid import — detect via förnamn+efternamn match, låt användaren välja merge eller skip
 - Gäst utan efternamn — tillåt (många gäster är vänner som bara går under förnamn)
 
 **Budget:**
+
 - AI-output där kategorisummor inte matchar total — auto-retry upp till 2 gånger, sedan fel
 - Användare ändrar manuellt så total överskrids — visa varning men tillåt
 - Användare raderar kategori med poster i — fråga om bekräftelse
 
 **Bordsplacering:**
+
 - Fler gäster än sittplatser — visa varning, blockera inte
 - Relations-konflikt (must_sit_together men ingen plats tillsammans) — visa varning per konflikt
 - Gäst som inte har OSA:t ja men placeras på bord — visa indikator men tillåt
 
 **Dokument:**
+
 - AI-generering timeout (>30s) — visa fel med "försök igen"
 - PDF-rendering fail — logga fel, visa supportkontakt
 - Användare regenererar dokument 10+ gånger — visa info om rate limit
 
 **Betalning:**
+
 - Stripe webhook tappas/försenas — webhook ska vara idempotent, plan_tier ska kunna sättas retroaktivt via admin
 - Användare avbryter checkout — wedding.planTier ändras inte
 - Subscription cancellation mid-period — hantera enligt Stripe-event, behåll access tills period_end
 
 **Behörighet:**
+
 - Användare försöker accessa /app/[id] där hen inte är medlem — redirect till /app med felmeddelande
 - TOASTMASTER försöker accessa /app/[id]/budget direkt via URL — 403 respons, redirect till oversikt
 
@@ -432,16 +473,16 @@ MVP är klart när:
 
 ## 12. Risker
 
-| Risk | Sannolikhet | Påverkan | Mitigation |
-|---|---|---|---|
-| AI-kvalitet otillräcklig för betalning | Medel | Hög | Strikt validering, mall-styrning, mänsklig QA på premium |
-| GDPR-överträdelse via gästdata | Låg | Mycket hög | EU-hosting, dataminimering, audit av känsliga fält |
-| Konkurrens från Canva/ChatGPT | Hög | Medel | Stateful workflow + exportklara leverabler som differentierare |
-| Säsongsvariation (vår-sommar dominerar) | Hög | Medel | Lead capture året runt, B2B-expansion |
-| Stripe webhook-förlust → orättfärdig downgrade | Låg | Medel | Idempotenta webhooks + admin-override |
-| Säkerhetshål via glömd auth-kontroll | Medel | Mycket hög | Tvingande pattern + automatiserad lint för endpoints |
-| Hög supportbörda från emotionella kunder | Medel | Medel | Bra onboarding, mallbibliotek, robusta fallbacks |
-| AI-kostnader skenar | Medel | Medel | PLAN_LIMITS från dag ett, cost tracking i AIGeneration |
+| Risk                                           | Sannolikhet | Påverkan   | Mitigation                                                     |
+| ---------------------------------------------- | ----------- | ---------- | -------------------------------------------------------------- |
+| AI-kvalitet otillräcklig för betalning         | Medel       | Hög        | Strikt validering, mall-styrning, mänsklig QA på premium       |
+| GDPR-överträdelse via gästdata                 | Låg         | Mycket hög | EU-hosting, dataminimering, audit av känsliga fält             |
+| Konkurrens från Canva/ChatGPT                  | Hög         | Medel      | Stateful workflow + exportklara leverabler som differentierare |
+| Säsongsvariation (vår-sommar dominerar)        | Hög         | Medel      | Lead capture året runt, B2B-expansion                          |
+| Stripe webhook-förlust → orättfärdig downgrade | Låg         | Medel      | Idempotenta webhooks + admin-override                          |
+| Säkerhetshål via glömd auth-kontroll           | Medel       | Mycket hög | Tvingande pattern + automatiserad lint för endpoints           |
+| Hög supportbörda från emotionella kunder       | Medel       | Medel      | Bra onboarding, mallbibliotek, robusta fallbacks               |
+| AI-kostnader skenar                            | Medel       | Medel      | PLAN_LIMITS från dag ett, cost tracking i AIGeneration         |
 
 ## 13. Öppna frågor
 
@@ -462,13 +503,14 @@ Frågor som inte är besvarade men måste vara det innan eller under bygget:
 
 # Byggfaser
 
-Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrän dess acceptanskriterier är uppfyllda. Hoppa inte över faser.
+Byggfaserna är _sekventiella med tydliga grindar_. En fas är inte klar förrän dess acceptanskriterier är uppfyllda. Hoppa inte över faser.
 
 ## Phase 1: Foundation
 
 **Syfte:** Etablera grundarkitektur som allt annat hängs på. När fasen är klar finns en deployad webbapp där en användare kan logga in, skapa ett bröllopsprojekt, och bjuda in en partner. Inga andra features finns.
 
 **Ska byggas:**
+
 - Next.js-projekt med App Router, TypeScript, Tailwind
 - Postgres på Supabase eller Neon (EU-region)
 - Prisma med fullständigt schema enligt `DATA_MODEL.md`
@@ -484,6 +526,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - CI-pipeline (linting, type-checking, tester)
 
 **Ska INTE byggas i fas 1:**
+
 - Budget, gäster, seating, tasks, timeline, dokument, leverantörer, betalning
 - Onboarding steg 2–5
 - Publika gratisverktyg
@@ -491,6 +534,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - Bröllopshemsida för paret
 
 **Acceptanskriterier för Phase 1:**
+
 - Användare kan registrera sig via magic link och logga in
 - Inloggad användare kan klicka "Skapa bröllop", fylla i namn och datum, och få en Wedding-rad i DB
 - Användare kan bjuda in annan e-post som COLLABORATOR
@@ -503,6 +547,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - CI är grön på huvudbranchen
 
 **Filer/mappar som påverkas:**
+
 - `prisma/schema.prisma`
 - `auth.ts`, `middleware.ts`
 - `lib/auth/wedding.ts`, `lib/db.ts`, `lib/email.ts`
@@ -516,6 +561,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 **Syfte:** Bygga de stateful kärnmodulerna som utgör produktens verkliga värde. AI-orchestreringen införs här. När fasen är klar har paret en användbar planeringsprodukt även utan polerad UX.
 
 **Ska byggas:**
+
 - Onboarding steg 2–5 (gästantal, lokal, budget, stil, AI-generering)
 - AI-orchestreringslager (`lib/ai/`)
 - BudgetAllocator + budget UI
@@ -529,6 +575,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - PLAN_LIMITS och `canGenerate()` enforcement
 
 **Ska INTE byggas i fas 2:**
+
 - Dokumentstudio (kommer i fas 3)
 - Stripe-betalning (kommer i fas 3)
 - Publika gratisverktyg (kommer i fas 4)
@@ -536,6 +583,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - Mörkt tema, advanced UX
 
 **Acceptanskriterier för Phase 2:**
+
 - Komplett onboarding-flöde fungerar, resulterar i fylld dashboard
 - Paret kan generera budget via AI, redigera, regenerera enskild kategori
 - Budget-summering validerad (kategorier + buffer = total)
@@ -550,6 +598,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - Tester finns för alla orchestrators
 
 **Filer/mappar som påverkas:**
+
 - `lib/ai/` (orchestrators, schemas, prompts, context-builders, client)
 - `lib/billing/can.ts`, `lib/billing/limits.ts`
 - `app/api/weddings/[id]/budget/`, `tasks/`, `timeline/`, `guests/`, `households/`, `tables/`, `seating/`, `vendors/`
@@ -562,6 +611,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 **Syfte:** Lyfta produkten från "funkar" till "känns bra". Dokumentstudio läggs in här eftersom den är UX-tung. Stripe införs eftersom monetiseringsskärmar är UI-arbete.
 
 **Ska byggas:**
+
 - Dokumentstudio: skapa, generera, redigera, PDF-exportera
 - Tre dokumenttyper: inbjudan, vigselprogram, välkomstbrev
 - DocumentVersion-historik
@@ -578,12 +628,14 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - Felmeddelanden på svenska genomgående
 
 **Ska INTE byggas i fas 3:**
+
 - Mer än tre dokumenttyper (resten kommer post-MVP)
 - Bröllopshemsida
 - Publika gratisverktyg (fas 4)
 - Mörkt tema
 
 **Acceptanskriterier för Phase 3:**
+
 - Paret kan skapa, generera, redigera, PDF-exportera alla tre dokumenttyper
 - Stripe Checkout fungerar end-to-end för båda plan-typerna
 - Webhook uppdaterar Wedding.planTier korrekt
@@ -595,6 +647,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - DocumentVersion korrekt versionerad
 
 **Filer/mappar som påverkas:**
+
 - `lib/ai/orchestrators/` (document-generators)
 - `lib/pdf/` (templates, renderer)
 - `lib/billing/stripe.ts`, `lib/billing/webhooks.ts`
@@ -608,6 +661,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 **Syfte:** Bygga ut publika SEO-sidor och gratisverktyg som trafikmotor. Lägga till stödjande automatiseringar. Lead capture-flow.
 
 **Ska byggas:**
+
 - Publik landing page med SEO-optimering
 - `/verktyg/brollopsbudget` (gratisverktyg utan login)
 - `/verktyg/vigselprogram-generator` (gratisverktyg utan login)
@@ -623,11 +677,13 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - Mörkt tema-stöd
 
 **Ska INTE byggas i fas 4:**
+
 - Bröllopshemsida för paret
 - Komplett admin-feature-set
 - Marknadsplats
 
 **Acceptanskriterier för Phase 4:**
+
 - Alla tre gratisverktyg fungerar utan login
 - Email capture fångar 100% av interesserade besökare
 - Sitemap genereras automatiskt och innehåller alla publika URL:er
@@ -637,6 +693,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - Admin kan se lista av Weddings och drill-in i AIGeneration
 
 **Filer/mappar som påverkas:**
+
 - `app/(public)/page.tsx`, `app/(public)/verktyg/`, `guider/`, `mallar/`
 - `app/api/public/`
 - `lib/email/templates/`
@@ -649,6 +706,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 **Syfte:** Hårdtesta produkten innan launch. Stäng alla edge cases. Optimera prestanda och säkerhet.
 
 **Ska byggas:**
+
 - E2E-tester med Playwright för alla 6 user flows i sektion 6
 - Säkerhetsrevision: alla skyddade endpoints kallar requireWeddingAccess
 - Last-test: 100 samtidiga användare ska klara dashboard utan fel
@@ -662,10 +720,12 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - Support-flöde: kontaktformulär, FAQ, in-app feedback
 
 **Ska INTE byggas i fas 5:**
+
 - Nya features
 - Refaktorering som inte krävs för stabilitet
 
 **Acceptanskriterier för Phase 5:**
+
 - Alla E2E-tester gröna
 - Säkerhetsrevision genomförd och dokumenterad
 - Last-test passerar
@@ -676,6 +736,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - Inga kritiska eller högt prioriterade buggar öppna
 
 **Filer/mappar som påverkas:**
+
 - `tests/e2e/`
 - `lib/observability/` (sentry config)
 - `app/(public)/integritet/`
@@ -686,6 +747,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 **Syfte:** Gå live mot betalande svenska kunder.
 
 **Ska byggas:**
+
 - Produktionsmiljö konfigurerad
 - DNS, SSL, custom domain
 - Stripe i live mode
@@ -698,10 +760,12 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - Feedback-kanaler etablerade
 
 **Ska INTE byggas i fas 6:**
+
 - Nya features
 - Fas 2 av MVP (bröllopshemsida) — det kommer efter launch när produkten är stabil
 
 **Acceptanskriterier för Phase 6:**
+
 - Webbapp är på publik domän
 - SSL fungerar
 - Stripe live-mode verifierat med riktigt köp
@@ -714,6 +778,7 @@ Byggfaserna är *sekventiella med tydliga grindar*. En fas är inte klar förrä
 - GO/NO-GO-beslut taget och dokumenterat
 
 **Filer/mappar som påverkas:**
+
 - `.env.production`
 - DNS-konfiguration (utanför repot)
 - Vercel/host-projektinställningar (utanför repot)

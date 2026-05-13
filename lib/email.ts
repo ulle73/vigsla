@@ -17,9 +17,7 @@ export async function sendEmail({ to, subject, html, text }: SendEmailInput) {
   }
 
   return resend.emails.send({
-    from:
-      process.env.EMAIL_FROM ??
-      "Bröllopsplattform <onboarding@resend.dev>",
+    from: process.env.EMAIL_FROM ?? "Bröllopsplattform <onboarding@resend.dev>",
     to,
     subject,
     html,

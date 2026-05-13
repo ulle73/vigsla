@@ -3,6 +3,7 @@
 Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg inte till nya tasks här utan att först ha förankrat dem i `PRD.md` eller `IMPLEMENTATION_PLAN.md`.
 
 **Konvention:**
+
 - `[ ]` = inte påbörjad
 - `[~]` = pågående
 - `[x]` = klar
@@ -11,6 +12,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 ## Phase 1: Foundation
 
 ### Setup
+
 - [!] Skapa Git-repo och initial commit av docs/ — blockerat: `git` saknas i PATH i nuvarande miljö
 - [!] `npx create-next-app@latest brollopsplattform --typescript --tailwind --app --use-pnpm --no-src-dir` — blockerat: `npm`/`npx`/`pnpm` saknas; handbyggd scaffold skapad, se `DEVIATION.md`
 - [x] Lägg till `.nvmrc` med `20`
@@ -21,6 +23,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [~] Lägg till Husky + lint-staged för pre-commit hooks — config skapad; installation/validering väntar på pnpm
 
 ### Databas
+
 - [ ] Skapa Supabase- eller Neon-projekt med EU-region
 - [ ] Lägg till `DATABASE_URL` i `.env`
 - [x] Skapa `.env.example` med alla nycklar utan värden
@@ -32,6 +35,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Verifiera alla 22 tabeller i Prisma Studio
 
 ### Auth.js
+
 - [~] `pnpm add next-auth@beta @auth/prisma-adapter` — dependencies deklarerade; installation väntar på pnpm
 - [ ] Generera `AUTH_SECRET` med `openssl rand -base64 32`, lägg i `.env`
 - [x] Skapa `auth.ts` i projektroten
@@ -40,6 +44,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [~] Inkludera Account, Session, VerificationToken i Prisma schema och migrera — schema klart; migration väntar på DB/pnpm
 
 ### Resend
+
 - [ ] Skapa Resend-konto
 - [ ] Verifiera domän (eller använd onboarding@resend.dev för dev)
 - [~] `pnpm add resend` — dependency deklarerad; installation väntar på pnpm
@@ -48,18 +53,21 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [x] Konfigurera Resend som provider i `auth.ts`
 
 ### shadcn/ui
+
 - [!] `pnpm dlx shadcn@latest init` med svensk locale-default — blockerat: pnpm saknas; repoägda bas-komponenter skapade manuellt
 - [~] Installera baskomponenter: button, input, label, dialog, dropdown-menu, toast (sonner), form, card, badge — button/input/label/dialog/dropdown-menu/form/card/badge finns; sonner väntar på pnpm
 - [x] Skapa `components/ui/` (auto-genereras av shadcn)
 - [x] Skapa designtokens-fil med svensk-anpassade färger
 
 ### Auth-flow
+
 - [x] Skapa `app/login/page.tsx` med email-input
 - [x] Skapa `app/login/verify/page.tsx`
 - [x] Skapa Server Action för signin
 - [ ] Manuell test: signin via magic link slutförs
 
 ### Middleware och behörighet
+
 - [x] Skapa `middleware.ts` enligt PRD-mönstret
 - [x] Definiera publika och privata routes
 - [x] Skapa `lib/auth/wedding.ts` med `requireWeddingAccess()`
@@ -68,12 +76,14 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [x] Skapa API error handler-wrapper
 
 ### Layouts
+
 - [x] Skapa `app/(public)/layout.tsx`
 - [x] Skapa `app/(app)/layout.tsx`
 - [x] Inkludera nav med logo placeholder, login/logout
 - [x] Skapa basic landing-sida på `app/(public)/page.tsx`
 
 ### Onboarding steg 1
+
 - [~] Skapa `lib/onboarding/schema.ts` med Zod-scheman för alla 5 steg — Step 1 klart; steg 2-5 återstår
 - [x] Skapa `app/(app)/onboarding/page.tsx` med Step 1 (namn + datum)
 - [x] Använd React Hook Form + Zod-resolver
@@ -82,6 +92,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [x] Redirect till workspace-placeholder efter steg 1
 
 ### Inbjudningsflöde
+
 - [x] Skapa `app/(app)/app/[weddingId]/installningar/medarbetare/page.tsx`
 - [x] Lista befintliga medlemmar
 - [~] Skapa invite-modal med email, namn, roll-val — inline-form finns; modal återstår med shadcn/ui
@@ -94,6 +105,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [x] Hantera utgången/redan-accepterad token
 
 ### Deployment
+
 - [ ] Skapa Vercel-projekt och koppla repot
 - [ ] Konfigurera env-variabler i Vercel
 - [ ] Konfigurera pnpm som package manager
@@ -101,11 +113,13 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Konfigurera custom domain (kan vänta till launch om så önskas)
 
 ### CI
+
 - [x] Skapa `.github/workflows/ci.yml`
 - [x] Steg: install, lint, typecheck, test, build
 - [ ] Branch protection på main: kräv CI grön
 
 ### Tester för Phase 1
+
 - [~] Unit-test för `requireWeddingAccess` — permission-matris testad; direkt helper-test återstår när mock-/testmiljö validerats
 - [ ] Integration-test för signin-flow
 - [ ] Integration-test för invitation accept-flow
@@ -115,6 +129,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 ## Phase 2: Core functionality
 
 ### AI-orchestreringsbas
+
 - [ ] `pnpm add @anthropic-ai/sdk zod zod-to-json-schema`
 - [ ] Lägg till `ANTHROPIC_API_KEY` i `.env`
 - [ ] Skapa `lib/ai/client.ts` med Anthropic SDK-wrapper
@@ -125,12 +140,14 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Implementera cost calculation från tokens
 
 ### PLAN_LIMITS
+
 - [ ] Skapa `lib/billing/limits.ts` med PLAN_LIMITS-konstant
 - [ ] Skapa `lib/billing/can.ts` med `canGenerate()`, `canExport()`, `canAddGuest()`
 - [ ] Lägg till limit check före varje AI-anrop
 - [ ] Skapa "Limit nådd"-modal-komponent
 
 ### BudgetAllocator
+
 - [ ] Skapa `lib/ai/schemas/budget.ts`
 - [ ] Skapa `lib/ai/prompts/budget-allocator.md` (engelsk system prompt, sv output)
 - [ ] Skapa `lib/ai/orchestrators/budget-allocator.ts`
@@ -140,6 +157,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Integration-test mot Anthropic
 
 ### Budget-UI
+
 - [ ] Skapa `app/(app)/app/[weddingId]/budget/page.tsx`
 - [ ] Empty state med "Generera budget"-knapp
 - [ ] API `POST /api/weddings/[id]/budget/generate`
@@ -153,6 +171,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Visa över/under budget-indikator
 
 ### Onboarding steg 2-5
+
 - [ ] Steg 2: gäster + lokal + stad-fält
 - [ ] Steg 3: budget-input + prioriterings-checkboxar
 - [ ] Steg 4: stil-taggar + språk
@@ -162,6 +181,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Skicka till `/app/[id]/oversikt` efter steg 5
 
 ### ChecklistGenerator + UI
+
 - [ ] `lib/ai/schemas/checklist.ts`
 - [ ] `lib/ai/prompts/checklist-generator.md`
 - [ ] `lib/ai/orchestrators/checklist-generator.ts`
@@ -172,6 +192,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Manuellt tillägg av task
 
 ### TimelineSeed + UI
+
 - [ ] `lib/ai/schemas/timeline.ts`
 - [ ] `lib/ai/prompts/timeline-seed.md`
 - [ ] `lib/ai/orchestrators/timeline-seed.ts`
@@ -181,6 +202,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Lägg till manuella events
 
 ### Gästhantering — manuell
+
 - [ ] `app/(app)/app/[weddingId]/gaster/page.tsx`
 - [ ] Lista households med expandbar guest-lista
 - [ ] Skapa household-modal
@@ -189,6 +211,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Soft delete med bekräftelse
 
 ### Gästimport CSV/XLSX
+
 - [ ] `pnpm add papaparse xlsx`
 - [ ] UI för filuppladdning
 - [ ] Parse CSV/XLSX
@@ -200,6 +223,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Hantera trasiga filer med tydligt fel
 
 ### Guest Relations
+
 - [ ] UI för att tagga relationer mellan gäster
 - [ ] Automatisk COUPLE-relation för par i samma household
 - [ ] Normalisera (lägsta ID först) vid lagring
@@ -207,6 +231,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] API `DELETE /api/weddings/[id]/guest-relations/[id]`
 
 ### Bordsplacering
+
 - [ ] `app/(app)/app/[weddingId]/bordsplacering/page.tsx`
 - [ ] Skapa bord (label, capacity, shape)
 - [ ] Visa bord visuellt (round/long/u-shape)
@@ -219,12 +244,14 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Tester med 50-gäster-scenario
 
 ### Vendors
+
 - [ ] `app/(app)/app/[weddingId]/leverantorer/page.tsx`
 - [ ] CRUD-flöden
 - [ ] Koppla vendor till BudgetItem (utbyggnad av budget-UI)
 - [ ] Status-filtrering
 
 ### Tester för Phase 2
+
 - [ ] Unit-tester för alla orchestrators
 - [ ] Integration-test för onboarding end-to-end
 - [ ] Integration-test för CSV-import
@@ -235,6 +262,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 ## Phase 3: UI/UX
 
 ### Document-orchestrators
+
 - [ ] `lib/ai/schemas/document.ts` (delat schema)
 - [ ] `lib/ai/orchestrators/invitation-writer.ts`
 - [ ] `lib/ai/orchestrators/ceremony-program-writer.ts`
@@ -242,6 +270,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Prompts för var och en (svenska output)
 
 ### PDF-rendering
+
 - [ ] `pnpm add @react-pdf/renderer`
 - [ ] `lib/pdf/templates/invitation.tsx`
 - [ ] `lib/pdf/templates/ceremony-program.tsx`
@@ -251,6 +280,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Lägg till svenska fonts i bundlen
 
 ### Dokumentstudio-UI
+
 - [ ] `app/(app)/app/[weddingId]/dokument/page.tsx` — lista
 - [ ] Skapa nytt dokument-flöde med typ-val
 - [ ] `app/(app)/app/[weddingId]/dokument/[docId]/page.tsx`
@@ -261,6 +291,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Lås PDF-export bakom plan-gate
 
 ### Stripe-integration
+
 - [ ] Skapa Stripe-konto, aktivera test mode
 - [ ] Skapa Product: Wedding Pass (one-time, 1 290 SEK)
 - [ ] Skapa Product: Premium (recurring, 199 SEK/mån)
@@ -276,6 +307,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Konfigurera Stripe Tax för svensk moms
 
 ### Billing-sida
+
 - [ ] `app/(app)/app/[weddingId]/billing/page.tsx`
 - [ ] Visa nuvarande plan
 - [ ] Visa plan-alternativ
@@ -284,24 +316,28 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Visa fakturahistorik
 
 ### Polera onboarding
+
 - [ ] Progress-bar med animation
 - [ ] Streaming AI-output i steg 5
 - [ ] "Spara och fortsätt senare"-knapp
 - [ ] Email-påminnelse efter 3 dagar (cron-task för fas 4)
 
 ### Standardisering
+
 - [ ] Skapa `components/empty-state.tsx`
 - [ ] Skapa `components/ai-loading.tsx` med streaming-text
 - [ ] Tillämpa över alla sidor
 - [ ] Skapa `components/error-state.tsx`
 
 ### Felhantering
+
 - [ ] `pnpm add sonner`
 - [ ] Global Error Boundary
 - [ ] API error handler som mappar till svenska meddelanden
 - [ ] Toast-notifications för success/error
 
 ### Mobilresponsiv granskning
+
 - [ ] Testa alla sidor i Chrome DevTools 375px
 - [ ] Testa på riktig iPhone
 - [ ] Testa på riktig Android
@@ -309,6 +345,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Verifiera touch targets ≥ 44px
 
 ### Tillgänglighet
+
 - [ ] Kör axe DevTools på alla sidor
 - [ ] Fixa critical och serious issues
 - [ ] Verifiera tab-navigation
@@ -316,6 +353,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Lighthouse Accessibility ≥ 95
 
 ### Tester för Phase 3
+
 - [ ] E2E-test för dokumentstudio
 - [ ] E2E-test för Stripe-checkout (test mode)
 - [ ] Visual regression tests för designsystem
@@ -325,12 +363,14 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 ## Phase 4: Automation/integrations
 
 ### Publik landing page
+
 - [ ] `app/(public)/page.tsx` med hero, features, social proof, CTA
 - [ ] Meta tags, OpenGraph, Twitter Card
 - [ ] Structured data (Organization, WebApplication)
 - [ ] Lighthouse Performance ≥ 90
 
 ### Gratisverktyg
+
 - [ ] `app/(public)/verktyg/brollopsbudget/page.tsx`
 - [ ] API `POST /api/public/budget-calculator`
 - [ ] Email capture för "Spara denna budget"
@@ -340,6 +380,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] API `POST /api/public/seating-lite`
 
 ### Guider och mallar
+
 - [ ] `app/(public)/guider/[slug]/page.tsx` med MDX
 - [ ] Guide: planera bröllopet steg för steg
 - [ ] Guide: vad kostar ett bröllop i Sverige
@@ -352,12 +393,14 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Mall: vigselprogram
 
 ### SEO-infrastruktur
+
 - [ ] `app/sitemap.ts` dynamisk
 - [ ] `app/robots.ts`
 - [ ] Submit till Google Search Console
 - [ ] Verifiera indexering inom 2 veckor
 
 ### Lead capture
+
 - [ ] Lägg till Lead-modell i Prisma schema (om inte redan)
 - [ ] Migrera
 - [ ] API `POST /api/public/lead-capture`
@@ -365,6 +408,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Skicka welcome-email via Resend
 
 ### Email-sekvenser
+
 - [ ] `pnpm add react-email`
 - [ ] Welcome-email-template
 - [ ] Onboarding-incomplete-template
@@ -372,6 +416,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] RSVP-deadline-reminder-template (för senare när hemsidor finns)
 
 ### Cron-jobb
+
 - [ ] Konfigurera Vercel Cron i `vercel.json`
 - [ ] Cleanup expired Invitations (daglig)
 - [ ] Hard-delete soft-deleted >30 dagar (daglig)
@@ -379,6 +424,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Trigga onboarding-reminders (daglig)
 
 ### Admin-panel
+
 - [ ] `app/(admin)/admin/page.tsx` med metrics-översikt
 - [ ] `app/(admin)/admin/weddings/page.tsx`
 - [ ] `app/(admin)/admin/users/page.tsx`
@@ -386,6 +432,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Auth-gating med `isStaff`-check
 
 ### Mörkt tema
+
 - [ ] `pnpm add next-themes`
 - [ ] Konfigurera Tailwind dark mode
 - [ ] Definiera dark-token-uppsättning
@@ -397,6 +444,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 ## Phase 5: Testing/polish
 
 ### E2E-tester
+
 - [ ] `pnpm add -D @playwright/test`
 - [ ] `npx playwright install`
 - [ ] Playwright config för CI och lokalt
@@ -408,6 +456,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Test: Flow 6 — Stripe-betalning (test mode)
 
 ### Säkerhetsrevision
+
 - [ ] Granska alla `/api/`-endpoints för `requireWeddingAccess`-anrop
 - [ ] Skapa lint-regel som varnar för missade kontroller
 - [ ] Verifiera Stripe webhook-signatur i alla scenarier
@@ -416,6 +465,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Dokumentera audit-resultat i `SECURITY_AUDIT.md`
 
 ### Last-test
+
 - [ ] Skapa k6-scripts för load testing
 - [ ] Test scenario: 100 samtidiga signups
 - [ ] Test scenario: 100 samtidiga AI-generations
@@ -424,6 +474,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] p95 < 2s under last
 
 ### Rate limiting
+
 - [ ] `pnpm add @upstash/ratelimit @upstash/redis`
 - [ ] Eller alternativ rate limit-implementation
 - [ ] Per-användare på AI-endpoints
@@ -431,6 +482,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Tydliga 429-responses
 
 ### GDPR
+
 - [ ] `app/(app)/app/[weddingId]/installningar/data/page.tsx`
 - [ ] API `POST /api/user/data-export` → JSON download
 - [ ] API `POST /api/user/data-delete` → hård radering
@@ -440,6 +492,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Test: data delete fungerar cascade
 
 ### Sentry
+
 - [ ] `pnpm add @sentry/nextjs`
 - [ ] Konfigurera för produktion
 - [ ] Custom error tags: weddingId, feature, planTier
@@ -447,6 +500,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Test: trigga fel, verifiera i Sentry
 
 ### Privacy och Terms
+
 - [ ] Skriv eller köp template för privacy policy
 - [ ] Skriv eller köp template för terms of service
 - [ ] Publicera på `/integritet`
@@ -454,6 +508,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] (Helst) granskad av jurist
 
 ### Backup
+
 - [ ] Konfigurera daglig backup i Supabase/Neon
 - [ ] Test: restore till test-DB
 - [ ] Dokumentera disaster recovery i `RUNBOOK.md`
@@ -463,6 +518,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 ## Phase 6: Launch
 
 ### Produktionsmiljö
+
 - [ ] Custom domain DNS satt
 - [ ] SSL aktiverat och verifierat
 - [ ] Stripe live mode aktiverad
@@ -473,6 +529,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Alla env-vars verifierade i Vercel
 
 ### Launch-checklista
+
 - [ ] Genomför alla 6 user flows i produktion
 - [ ] Verifiera analytics fångar events
 - [ ] Verifiera Stripe Tax fungerar med riktigt köp
@@ -482,12 +539,14 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Final accessibility-audit
 
 ### Beta-launch
+
 - [ ] Identifiera 10 första par (vänner, prospekter)
 - [ ] Personlig onboarding för var och en
 - [ ] Strukturerad feedback-mall
 - [ ] Snabb iteration på kritiska buggar
 
 ### Publik launch
+
 - [ ] Press-meddelande (om relevant)
 - [ ] Sociala kanaler aktiverade
 - [ ] SEO-content publicerad
@@ -495,6 +554,7 @@ Konkret checklista för implementation. Markera tasks som klara med `[x]`. Lägg
 - [ ] Support-mail aktiv
 
 ### Första veckan post-launch
+
 - [ ] Daily Sentry-check
 - [ ] Daily conversion funnel-check
 - [ ] Daily AI-cost-check

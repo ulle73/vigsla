@@ -1,15 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fbfaf8;
-  --foreground: #1f2328;
-  --muted: #f1eee9;
-  --muted-foreground: #5f655f;
-  --border: #ded8cf;
-  --primary: #2f5f55;
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+  --surface: #f6f5f4;
+  --muted: #f6f5f4;
+  --muted-foreground: #787671;
+  --border: #e5e3df;
+  --border-strong: #c8c4be;
+  --primary: #5645d4;
   --primary-foreground: #ffffff;
-  --accent: #b77b57;
-  --accent-foreground: #1f2328;
+  --accent: #dd5b00;
+  --accent-foreground: #1a1a1a;
+  --error: #e03131;
 }
 
 * {
@@ -26,7 +29,10 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family:
-    Arial,
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
     Helvetica,
     sans-serif;
 }
@@ -41,4 +47,51 @@ input,
 select,
 textarea {
   font: inherit;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.button-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.button-secondary {
+  border: 1px solid var(--border-strong);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.field {
+  min-height: 44px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--background);
+  color: var(--foreground);
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.field:focus-visible,
+.button-primary:focus-visible,
+.button-secondary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }

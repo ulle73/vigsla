@@ -31,7 +31,9 @@ export function withApiErrorHandler<TContext = unknown>(
   };
 }
 
-export function apiErrorResponse(error: unknown): NextResponse<ApiErrorResponse> {
+export function apiErrorResponse(
+  error: unknown,
+): NextResponse<ApiErrorResponse> {
   if (error instanceof NotAuthenticatedError) {
     return jsonError("NOT_AUTHENTICATED", error.message, 401);
   }

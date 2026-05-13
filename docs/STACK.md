@@ -136,16 +136,16 @@ Vi byter till OR-tools wrapper om vi behöver hantera 500+ gäster eller komplex
 
 ## Verktyg och utvecklingsmiljö
 
-| Verktyg | Syfte |
-|---|---|
-| pnpm | Package manager (snabbare än npm, deterministisk) |
-| ESLint | Linting (Next.js config + lokala regler) |
-| Prettier | Code formatting |
-| TypeScript strict mode | Typ-säkerhet |
-| Vitest | Unit-tester |
-| Playwright | E2E-tester (fas 5) |
-| Husky + lint-staged | Pre-commit hooks |
-| GitHub Actions | CI/CD |
+| Verktyg                | Syfte                                             |
+| ---------------------- | ------------------------------------------------- |
+| pnpm                   | Package manager (snabbare än npm, deterministisk) |
+| ESLint                 | Linting (Next.js config + lokala regler)          |
+| Prettier               | Code formatting                                   |
+| TypeScript strict mode | Typ-säkerhet                                      |
+| Vitest                 | Unit-tester                                       |
+| Playwright             | E2E-tester (fas 5)                                |
+| Husky + lint-staged    | Pre-commit hooks                                  |
+| GitHub Actions         | CI/CD                                             |
 
 ## Varför inte X?
 

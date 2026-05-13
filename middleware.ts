@@ -9,7 +9,9 @@ const publicPathPrefixes = [
   "/verktyg",
   "/guider",
   "/mallar",
+  "/marknadsplats",
   "/rsvp",
+  "/v",
   "/invitations",
   "/api/auth",
 ];

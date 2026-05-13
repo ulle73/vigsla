@@ -10,7 +10,12 @@ interface DialogProps extends DialogHTMLAttributes<HTMLDialogElement> {
   triggerLabel: string;
 }
 
-export function Dialog({ children, className, triggerLabel, ...props }: DialogProps) {
+export function Dialog({
+  children,
+  className,
+  triggerLabel,
+  ...props
+}: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   return (
@@ -19,7 +24,10 @@ export function Dialog({ children, className, triggerLabel, ...props }: DialogPr
         {triggerLabel}
       </Button>
       <dialog
-        className={cn("w-full max-w-lg rounded-md border border-[var(--border)] p-0", className)}
+        className={cn(
+          "w-full max-w-lg rounded-md border border-[var(--border)] p-0",
+          className,
+        )}
         ref={dialogRef}
         {...props}
       >
@@ -33,7 +41,9 @@ export function DialogContent({
   className,
   ...props
 }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("grid gap-5 bg-white p-6", className)} {...props} />;
+  return (
+    <div className={cn("grid gap-5 bg-white p-6", className)} {...props} />
+  );
 }
 
 export function DialogTitle({

@@ -37,9 +37,7 @@ export default async function InvitationPage({ params }: InvitationPageProps) {
         </>
       ) : (
         <>
-          <p className="text-sm font-medium text-[var(--primary)]">
-            Inbjudan
-          </p>
+          <p className="text-sm font-medium text-[var(--primary)]">Inbjudan</p>
           <h1 className="mt-2 text-3xl font-semibold">
             {invitation.wedding.coupleNames}
           </h1>

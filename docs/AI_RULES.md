@@ -16,6 +16,7 @@ Innan du gör någon kodändring i ett nytt repo eller efter en längre paus, l�
 Detta är inte valfritt. En agent som inte läst dessa fattar fel beslut.
 
 För specifika uppgifter, läs också:
+
 - `DATA_MODEL.md` om uppgiften rör databasen
 - `IMPLEMENTATION_PLAN.md` om uppgiften är ett implementationssteg
 - `TASKS.md` för att se nuvarande progress
@@ -29,6 +30,7 @@ MVP-scope definieras i `PRD.md`. Om du frestas att lägga till en feature, fråg
 - Står den ingenstans? → fråga innan du gör
 
 Vanliga frestelser att motstå:
+
 - "Det skulle vara enkelt att lägga till X" → enkelhet är inte ett skäl
 - "Andra liknande appar har Y" → vi är inte andra appar
 - "Användaren kommer säkert vilja ha Z" → vi vet inte det förrän vi testat
@@ -42,6 +44,7 @@ Du arbetar i ett kompakt team där varje refaktor är en kostnad. Refaktor är e
 - Du har dokumenterat varför i commit-meddelandet
 
 Förbjuden refaktor:
+
 - "Detta hade varit snyggare som..."
 - "Best practice är att..."
 - "Jag bytte X till Y för det är modernare"
@@ -51,6 +54,7 @@ Om du ser kod som är dålig men fungerar: notera den, fixa inte. Om det är all
 ### 4. Små commits, små ändringar
 
 Varje commit ska:
+
 - Slutföra en enskild task från `TASKS.md` (eller en tydlig del av den)
 - Vara små nog att en människa kan granska på <10 minuter
 - Ha tydligt meddelande: `[Phase X][Task: kort beskrivning]`
@@ -99,9 +103,10 @@ Om du ser fri-text-parsing från LLM: stoppa och refaktorera till tool use.
 
 ### 9. AI-output sparas inte direkt
 
-AI-genererad data är ett *förslag*. Det visas för användaren, hen accepterar eller redigerar, då sparas det.
+AI-genererad data är ett _förslag_. Det visas för användaren, hen accepterar eller redigerar, då sparas det.
 
 Aldrig persist:
+
 - BudgetCategory direkt från BudgetAllocator output utan användarbekräftelse
 - Document direkt från AI utan användarbekräftelse
 - Task direkt från ChecklistGenerator utan användarbekräftelse
@@ -175,6 +180,7 @@ Om du har genererat mycket kod snabbt: granska den igen med kritisk blick innan 
 Frestelsen finns att skapa "föregripande" filer, mappar, configs. Motstå.
 
 Skapa endast filer som:
+
 - Behövs för den aktuella tasken
 - Är listade i `IMPLEMENTATION_PLAN.md`
 
@@ -246,27 +252,32 @@ LocalStorage är endast tillåten för verkligt klient-specifik state: tema-val,
 ## När du startar arbete
 
 ### Steg 1: Orientera dig
+
 - Läs aktuell `TASKS.md` för att se vad som är klart, pågående och blockerat
 - Identifiera nästa task (eller den du blivit tilldelad)
 - Läs motsvarande sektion i `IMPLEMENTATION_PLAN.md`
 
 ### Steg 2: Förbered arbete
+
 - Verifiera att förutsättningar är klara (deps är på plats, env-vars finns)
 - Kör tester för att se baseline är grön
 - Skapa branch om så är konvention: `feature/phase-X-step-Y-kort-beskrivning`
 
 ### Steg 3: Utför
+
 - Implementera enligt acceptanskriterier
 - Testa enligt validering-sektionen
 - Uppdatera `TASKS.md`
 
 ### Steg 4: Commit
+
 - Granska din egen diff
 - Verifiera ingen scope creep
 - Commit med tydligt meddelande
 - Push och öppna PR om så är konvention
 
 ### Steg 5: Lämna över
+
 - Notera om du blockerats av något
 - Notera om du upptäckte saker som borde adresseras senare
 - Lämna `TASKS.md` i konsistent state

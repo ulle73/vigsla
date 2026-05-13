@@ -10,8 +10,7 @@ export default {
     Resend({
       apiKey: process.env.RESEND_API_KEY,
       from:
-        process.env.EMAIL_FROM ??
-        "Bröllopsplattform <onboarding@resend.dev>",
+        process.env.EMAIL_FROM ?? "Bröllopsplattform <onboarding@resend.dev>",
     }),
   ],
 } satisfies NextAuthConfig;

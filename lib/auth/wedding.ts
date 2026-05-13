@@ -42,9 +42,7 @@ export async function requireWeddingAccess(
 ): Promise<WeddingAccessContext> {
   const session = await auth();
   const userId =
-    session?.user &&
-    "id" in session.user &&
-    typeof session.user.id === "string"
+    session?.user && "id" in session.user && typeof session.user.id === "string"
       ? session.user.id
       : undefined;
 

@@ -127,4 +127,3 @@ pnpm prisma migrate dev --name init
 - Lokala imports kontrollerades med Node REPL och var OK.
 - Prisma-schema innehåller 23 modeller.
 - Sökning hittade inga `deleteMany`, `DELETE FROM`, `dangerouslySetInnerHTML`, `console.log` eller `Number(` i `app/`, `lib/`, `prisma/`.
-
